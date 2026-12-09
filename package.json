@@ -1,6 +1,6 @@
 {
   "name": "nokascript",
-  "version": "0.0.1",
+  "version": "0.0.3",
   "description": "The NokaScript programming language: source, repl, and docs.",
   "homepage": "https://github.com/noka-lang/nokascript#readme",
   "bugs": {

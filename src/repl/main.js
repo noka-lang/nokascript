@@ -2,7 +2,7 @@ import { readFile } from 'node:fs/promises';
 import readline from 'node:readline';
 
 import { bootScreen } from './boot.js';
-import { VM } from './vm.js';
+import { VM, Status } from './vm.js';
 
 
 export async function repl() {
@@ -25,8 +25,17 @@ export async function repl() {
       break;
     }
 
+    if (!line.trim()) continue;
+
     try {
-      vm.interpret(line);
+      const status = vm.eval(line);
+      if (status === Status.failed) {
+        console.error(vm.report());
+        vm.reset();
+        console.error('(machine reset, earlier names are gone)');
+      } else if (status === Status.running) {
+        console.error('(declares tick or draw, which the REPL does not run yet)');
+      }
     } catch (err) {
       console.error(err.message);
     }
@@ -39,5 +48,11 @@ export async function runFile(path) {
   const source = await readFile(path, 'utf8');
   const vm = await VM.create();
 
-  vm.interpret(source);
-};
+  const status = vm.eval(source);
+  if (status === Status.failed) {
+    console.error(vm.report());
+    process.exitCode = 70;
+  } else if (status === Status.running) {
+    console.error('(declares tick or draw, which the CLI does not run yet)');
+  }
+}

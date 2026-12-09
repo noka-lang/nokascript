@@ -6,7 +6,7 @@ const args = process.argv.slice(2);
 if (args.length === 0) {
   await repl();
 } else if (args.length === 1) {
-  runFile(args[0]);
+  await runFile(args[0]);
 } else {
   console.error('Usage: noka [path]');
   process.exit(64);
