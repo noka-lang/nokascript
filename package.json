@@ -13,7 +13,7 @@
   "license": "MIT",
   "author": "Drebin537",
   "type": "module",
-  "main": "main.js",
+  "files": ["bin", "src", "assets"],
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1"
   },

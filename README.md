@@ -12,7 +12,7 @@ The official repository for the **NokaScript** programming language, including t
 
 ### Install
 ```bash
-npm install -g noka-lang
+npm install -g nokascript
 ```
 
 ### Usage
@@ -23,7 +23,7 @@ noka
 
 Run a file:
 ```bash
-noka path/to/script.ka
+noka path/to/script.noka
 ```
 
 ### License
